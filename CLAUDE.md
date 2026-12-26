@@ -10,7 +10,7 @@
 - **后端**：Supabase（项目 `pvkchonoeuceuyypoctg`）。`config.js` 里的 URL 和 `sb_publishable_...` key 是公开的，可以放在代码里。**永远不要**要求、保存或提交 `service_role` / `secret` key。
 - **登录**：邮箱 magic link。名单在 `public.members` 表里，`public.is_member()` 判断当前登录的人在不在名单里。
 - **权限（RLS）**：所有内容表都是任何人可读，只有 `is_member()` 为真时可以增、改、删。照片在公开的存储桶 `photos` 里，同样只有名单里的人能上传和删除。
-- **防休眠**：`.github/workflows/keepalive.yml` 每天访问一次 Supabase，不要删。
+- **防休眠**：`.github/workflows/keepalive.yml` 每天访问四次 Supabase；超过 30 天没有提交时会自动补一个空提交，因为公开仓库 60 天没动静，GitHub 会停掉定时任务。不要删。
 
 ## 数据
 - `trips`：回忆。`kind = 'us'` 显示在「我们的回忆」，`kind = 'cat'` 显示在「可莉姆的家」。字段有 `month`（date，取每月 1 号）、`place`、`story`（正文）、`layout`（照片排版：`cover`、`cover-full`、`grid`、`natural`）。
